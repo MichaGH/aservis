@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body { font-family: 'Barlow', sans-serif; color: #3d4a61; -webkit-font-smoothing: antialiased; }
+  a { color: #21467a; text-decoration: none; }
+  a:hover { color: #16305a; }
+  ::selection { background: #21467a; color: #ffffff; }
+</style>
+</helmet>
+
+<div style="background: #ffffff; min-width: 1220px; overflow: hidden;">
+
+  <!-- TOPBAR -->
+  <sc-if value="{{ topbar }}" hint-placeholder-val="{{ true }}">
+    <div style="background: #0f2240; color: #ffffff;">
+      <div style="max-width: 1220px; margin: 0 auto; padding: 8px 32px; display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 34px; height: 8px; background: repeating-linear-gradient(135deg, {{ accent }} 0 6px, transparent 6px 12px);"></div>
+          <span style="color: #8fa5c8;">Colno-deklaračné služby · Bratislava · EÚ</span>
+        </div>
+        <div style="display: flex; gap: 26px; align-items: center;">
+          <a href="tel:+421903731433" style="color: #ffffff;">+421 903 731 433</a>
+          <a href="mailto:aservis@aservis.sk" style="color: #ffffff;">aservis@aservis.sk</a>
+          <span style="color: {{ accent }}; font-weight: 600;">NONSTOP 24/7</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- NAVBAR -->
+  <div style="background: #ffffff; border-bottom: 1px solid #e2e8f2; position: relative; z-index: 5;">
+    <div style="max-width: 1220px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; height: 84px;">
+      <a href="index.html" style="display: flex; align-items: center; gap: 14px;">
+        <div style="width: 54px; height: 42px; background: #21467a; border-radius: 8px; transform: skewX(-14deg); display: flex; align-items: center; justify-content: center; position: relative;">
+          <div style="transform: skewX(14deg); color: #ffffff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 27px; font-style: italic;">A</div>
+          <div style="position: absolute; right: -12px; bottom: 9px; width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 12px solid {{ accent }};"></div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; color: #16305a; letter-spacing: 0.14em; line-height: 1;">SERVIS</div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #7d8ba3; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 3px;">Clo · Intrastat · Zastupovanie</div>
+        </div>
+      </a>
+      <div style="display: flex; align-items: center; gap: 32px;">
+        <a href="index.html" style="font-size: 15.5px; font-weight: 700; color: #16305a;">Domov</a>
+        <a href="colna-deklaracia.html" style="font-size: 15.5px; font-weight: 500; color: #3d4a61;" style-hover="color: #21467a;">Colná deklarácia</a>
+        <a href="intrastat.html" style="font-size: 15.5px; font-weight: 500; color: #3d4a61;" style-hover="color: #21467a;">INTRASTAT-SK</a>
+        <a href="zastupovanie.html" style="font-size: 15.5px; font-weight: 500; color: #3d4a61;" style-hover="color: #21467a;">Zastupovanie</a>
+        <a href="kontakt.html" style="font-size: 15.5px; font-weight: 500; color: #3d4a61;" style-hover="color: #21467a;">Kontakt</a>
+        <a href="kontakt.html" style="display: inline-block; background: #21467a; transform: skewX(-14deg); padding: 13px 26px; border-radius: 4px;" style-hover="background: #16305a;">
+          <span style="display: inline-block; transform: skewX(14deg); color: #ffffff; font-weight: 700; font-size: 14.5px; letter-spacing: 0.03em;">Nezáväzná ponuka</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div style="position: relative; background: #0f2240;">
+    <div style="position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 90px);"></div>
+    <div style="position: relative; max-width: 1220px; margin: 0 auto; padding: 88px 32px 0; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 40px;">
+      <div style="padding-bottom: 100px;">
+        <div style="display: inline-flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 4px; padding: 8px 16px; transform: skewX(-14deg); margin-bottom: 34px;">
+          <div style="transform: skewX(14deg); display: flex; align-items: center; gap: 12px;">
+            <div style="width: 26px; height: 7px; background: repeating-linear-gradient(135deg, {{ accent }} 0 5px, transparent 5px 10px);"></div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #b9c9e4;">Colný úrad? Vybavíme za vás</div>
+          </div>
+        </div>
+        <h1 style="margin: 0 0 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 88px; line-height: 0.95; letter-spacing: 0.005em; color: #ffffff; text-transform: uppercase;">Váš tovar cez hranice</h1>
+        <div style="display: inline-block; background: {{ accent }}; transform: skewX(-14deg); padding: 4px 22px 6px; border-radius: 4px; margin-bottom: 30px;">
+          <div style="transform: skewX(14deg); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 62px; line-height: 1; color: #0f2240; text-transform: uppercase;">Bez zdržania.</div>
+        </div>
+        <p style="margin: 0 0 38px; font-size: 18px; line-height: 1.65; color: #aebdd8; max-width: 470px; text-wrap: pretty;">Colné deklarácie, hlásenia INTRASTAT-SK a priame zastupovanie v colnom konaní. Pracovníci s dlhoročnou praxou v colníctve — na vašej strane priehradky.</p>
+        <div style="display: flex; gap: 18px; align-items: center;">
+          <a href="kontakt.html" style="display: inline-block; background: {{ accent }}; transform: skewX(-14deg); padding: 17px 34px; border-radius: 4px;" style-hover="background: #ffffff;">
+            <span style="display: inline-block; transform: skewX(14deg); color: #0f2240; font-weight: 700; font-size: 16px; letter-spacing: 0.02em;">Chcem konzultáciu</span>
+          </a>
+          <a href="tel:+421903731433" style="display: inline-block; border: 1px solid rgba(255,255,255,0.35); transform: skewX(-14deg); padding: 16px 28px; border-radius: 4px;" style-hover="border: 1px solid #ffffff; background: rgba(255,255,255,0.07);">
+            <span style="display: inline-block; transform: skewX(14deg); color: #ffffff; font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 500;">+421 903 731 433</span>
+          </a>
+        </div>
+      </div>
+      <div style="position: relative; align-self: stretch; min-height: 560px;">
+        <div style="position: absolute; left: 6%; right: -22%; top: 60px; bottom: -1px; clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); background: repeating-linear-gradient(135deg, {{ accent }} 0 10px, transparent 10px 20px); opacity: 0.55; transform: translate(-24px, 24px);"></div>
+        <div style="position: absolute; left: 6%; right: -22%; top: 60px; bottom: -1px; clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); background: #16305a; overflow: hidden;">
+          <sc-if value="{{ heroPhoto }}" hint-placeholder-val="{{ true }}">
+            <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Kamión na diaľnici" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) contrast(1.05);">
+            <div style="position: absolute; inset: 0; background: linear-gradient(205deg, rgba(15,34,64,0.05) 30%, rgba(15,34,64,0.6) 100%);"></div>
+          </sc-if>
+        </div>
+        <div style="position: absolute; left: -14px; bottom: 46px; background: #ffffff; border-radius: 4px; transform: skewX(-14deg); padding: 16px 24px; box-shadow: 0 18px 44px rgba(8,18,38,0.45);">
+          <div style="transform: skewX(14deg); display: flex; align-items: center; gap: 14px;">
+            <div style="width: 44px; height: 44px; background: #eef3fa; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: #21467a;">JCD</div>
+            <div>
+              <div style="font-weight: 700; font-size: 15px; color: #16305a;">Colné vyhlásenie podané</div>
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #7d8ba3; margin-top: 2px;">Tovar prepustený do voľného obehu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position: relative; border-top: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03);">
+      <div style="max-width: 1220px; margin: 0 auto; padding: 22px 32px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; color: {{ accent }}; line-height: 1;">24/7</div>
+          <div style="font-size: 14px; color: #aebdd8; line-height: 1.4;">telefonicky aj e-mailom,<br>vrátane víkendov</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; color: {{ accent }}; line-height: 1;">EÚ</div>
+          <div style="font-size: 14px; color: #aebdd8; line-height: 1.4;">okamžité prepustenie tovaru<br>do voľného obehu</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; color: {{ accent }}; line-height: 1;">0 €</div>
+          <div style="font-size: 14px; color: #aebdd8; line-height: 1.4;">colné poradenstvo<br>pre zmluvných klientov</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div style="background: #ffffff; padding: 100px 0 90px;">
+    <div style="max-width: 1220px; margin: 0 auto; padding: 0 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 54px; gap: 40px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 26px; height: 7px; background: repeating-linear-gradient(135deg, {{ accent }} 0 5px, transparent 5px 10px);"></div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #21467a;">Naše služby</div>
+          </div>
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 54px; font-weight: 700; letter-spacing: 0.005em; color: #16305a; line-height: 1; text-transform: uppercase;">Od prvého dokladu<br>po prepustenie tovaru</h2>
+        </div>
+        <p style="margin: 0 0 6px; max-width: 360px; font-size: 16px; line-height: 1.6; color: #5a6880; text-wrap: pretty;">Tri oblasti, v ktorých preberáme celú administratívu aj komunikáciu s colnými úradmi.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px;">
+
+        <a href="colna-deklaracia.html" style="display: flex; flex-direction: column; background: #eef3fa; border-radius: 6px; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%); padding: 34px 32px 30px; position: relative; overflow: hidden;" style-hover="background: #dbe6f5; box-shadow: 0 14px 34px rgba(22,48,90,0.14);">
+          <div style="position: absolute; right: 0; top: 0; width: 34px; height: 34px; background: {{ accent }};"></div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 70px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #9db2d4; margin-bottom: 22px;">01</div>
+          <h3 style="margin: 0 0 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 700; color: #16305a; text-transform: uppercase; letter-spacing: 0.01em; mix-blend-mode: normal;">Colná deklarácia</h3>
+          <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: #5a6880;">Vystavenie JCD, JCDd a deklarácie colnej hodnoty. CMR, karnety TIR a ATA, EUR 1, tranzity T1 / T2 aj režimy s ekonomickým účinkom vrátane evidencie a vyúčtovania.</p>
+          <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; border-top: 1px dashed #c3d0e4;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">JCD</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">CMR</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">TIR</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">ATA</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">EUR 1</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">T1/T2</span>
+          </div>
+        </a>
+
+        <a href="intrastat.html" style="display: flex; flex-direction: column; background: #21467a; border-radius: 6px; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%); padding: 34px 32px 30px; position: relative; overflow: hidden;" style-hover="background: #16305a;">
+          <div style="position: absolute; right: 0; top: 0; width: 34px; height: 34px; background: {{ accent }};"></div>
+          <div style="position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 60px);"></div>
+          <div style="position: relative; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 70px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.45); margin-bottom: 22px;">02</div>
+          <h3 style="position: relative; margin: 0 0 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 700; color: #ffffff; text-transform: uppercase; letter-spacing: 0.01em;">INTRASTAT-SK</h3>
+          <p style="position: relative; margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: #c3d2ea;">Kompletné plnenie spravodajskej povinnosti o prijatiach a odoslaniach tovaru v rámci EÚ — spracovanie dokladov, vystavenie, zaslanie aj evidencia hlásení.</p>
+          <div style="position: relative; margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1px dashed rgba(255,255,255,0.25);">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #0f2240; background: {{ accent }}; padding: 4px 9px; border-radius: 3px;">POVINNOSŤ PLATITEĽOV DPH</span>
+            <span style="color: #ffffff; font-family: 'IBM Plex Mono', monospace; font-size: 16px;">→</span>
+          </div>
+        </a>
+
+        <a href="zastupovanie.html" style="display: flex; flex-direction: column; background: #eef3fa; border-radius: 6px; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%); padding: 34px 32px 30px; position: relative; overflow: hidden;" style-hover="background: #dbe6f5; box-shadow: 0 14px 34px rgba(22,48,90,0.14);">
+          <div style="position: absolute; right: 0; top: 0; width: 34px; height: 34px; background: {{ accent }};"></div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 70px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #9db2d4; margin-bottom: 22px;">03</div>
+          <h3 style="margin: 0 0 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 700; color: #16305a; text-transform: uppercase; letter-spacing: 0.01em;">Zastupovanie v colnom konaní</h3>
+          <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: #5a6880;">Priamy zástupca pred colným úradom. Úhrada a záruky za colný dlh, zatriedenie podľa TARIC, dovozné kvóty aj colné konanie pri poštových zásielkach.</p>
+          <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; border-top: 1px dashed #c3d0e4;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">TARIC</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">COLNÝ DLH</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: #21467a; background: #ffffff; padding: 4px 9px; border-radius: 3px;">KVÓTY</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRASTAT DIAGONAL BAND -->
+  <div style="position: relative; background: #16305a; clip-path: polygon(0 70px, 100% 0, 100% calc(100% - 70px), 0 100%); margin: -10px 0; padding: 150px 0 160px;">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&amp;w=1920&amp;auto=format&amp;fit=crop" alt="Vozový park" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.5);">
+    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,34,64,0.97) 0%, rgba(15,34,64,0.9) 50%, rgba(22,48,90,0.72) 100%);"></div>
+    <div style="position: relative; max-width: 1220px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+          <div style="width: 26px; height: 7px; background: repeating-linear-gradient(135deg, {{ accent }} 0 5px, transparent 5px 10px);"></div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #8fa5c8;">INTRASTAT-SK</div>
+        </div>
+        <h2 style="margin: 0 0 22px; font-family: 'Barlow Condensed', sans-serif; font-size: 52px; font-weight: 700; color: #ffffff; line-height: 1.02; text-transform: uppercase; text-wrap: pretty;">Vznikla vám spravodajská povinnosť?</h2>
+        <p style="margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; color: #b6c5df; text-wrap: pretty;">Platitelia DPH, ktorí prijali alebo odoslali tovar v rámci EÚ nad stanovené prahy, musia podávať hlásenia INTRASTAT-SK. Za nesplnenie povinnosti hrozí pokuta.</p>
+        <p style="margin: 0 0 34px; font-size: 16.5px; line-height: 1.65; color: #b6c5df; text-wrap: pretty;">Povinnosť si nemusíte strážiť sami — posúdime ju za vás a prevezmeme celé vykazovanie.</p>
+        <a href="intrastat.html" style="display: inline-block; background: {{ accent }}; transform: skewX(-14deg); padding: 16px 30px; border-radius: 4px;" style-hover="background: #ffffff;">
+          <span style="display: inline-block; transform: skewX(14deg); color: #0f2240; font-weight: 700; font-size: 15.5px;">Overiť povinnosť — bezplatne</span>
+        </a>
+      </div>
+      <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(6px); border-radius: 6px; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%); padding: 34px 36px 28px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fa5c8; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px dashed rgba(255,255,255,0.22);">Prevezmeme za vás</div>
+        <div style="display: flex; flex-direction: column; gap: 13px;">
+          <div style="display: flex; gap: 14px; align-items: baseline;"><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: {{ accent }}; width: 24px; flex-shrink: 0;">01</div><div style="font-size: 15.5px; color: #e8eef8; line-height: 1.5;">Spracovanie všetkých dokladov súvisiacich s INTRASTAT-SK</div></div>
+          <div style="display: flex; gap: 14px; align-items: baseline;"><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: {{ accent }}; width: 24px; flex-shrink: 0;">02</div><div style="font-size: 15.5px; color: #e8eef8; line-height: 1.5;">Vystavovanie a zasielanie hlásení v zákonných lehotách</div></div>
+          <div style="display: flex; gap: 14px; align-items: baseline;"><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: {{ accent }}; width: 24px; flex-shrink: 0;">03</div><div style="font-size: 15.5px; color: #e8eef8; line-height: 1.5;">Evidencia všetkých podaných hlásení</div></div>
+          <div style="display: flex; gap: 14px; align-items: baseline;"><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: {{ accent }}; width: 24px; flex-shrink: 0;">04</div><div style="font-size: 15.5px; color: #e8eef8; line-height: 1.5;">Odborné colné poradenstvo priamo od profesionálov</div></div>
+          <div style="display: flex; gap: 14px; align-items: baseline;"><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; color: {{ accent }}; width: 24px; flex-shrink: 0;">05</div><div style="font-size: 15.5px; color: #e8eef8; line-height: 1.5;">Sledovanie legislatívnych zmien a termínov</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS (chevrons) -->
+  <div style="background: #ffffff; padding: 130px 0 100px;">
+    <div style="max-width: 1220px; margin: 0 auto; padding: 0 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 54px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 26px; height: 7px; background: repeating-linear-gradient(135deg, {{ accent }} 0 5px, transparent 5px 10px);"></div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #21467a;">Ako to prebieha</div>
+          </div>
+          <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 54px; font-weight: 700; color: #16305a; line-height: 1; text-transform: uppercase;">Pošlete doklady.<br>Ostatné je naša starosť.</h2>
+        </div>
+        <p style="margin: 0 0 6px; max-width: 340px; font-size: 16px; line-height: 1.6; color: #5a6880; text-wrap: pretty;">Doklady preberáme e-mailom alebo osobne, podľa dohody — a preberáme s nimi aj celú zodpovednosť za proces.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px;">
+        <div style="position: relative;">
+          <div style="clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); background: #eef3fa; padding: 22px 40px 22px 26px; display: flex; align-items: center; gap: 14px;">
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; color: #21467a; line-height: 1;">1</div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 21px; color: #16305a; text-transform: uppercase; line-height: 1.05;">Zašlete<br>doklady</div>
+          </div>
+          <p style="margin: 18px 26px 0 26px; font-size: 14.5px; line-height: 1.6; color: #5a6880;">E-mailom alebo osobne — stačia podklady k tovaru, formuláre riešime my.</p>
+        </div>
+        <div style="position: relative;">
+          <div style="clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); background: #dbe6f5; padding: 22px 40px 22px 40px; display: flex; align-items: center; gap: 14px;">
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; color: #21467a; line-height: 1;">2</div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 21px; color: #16305a; text-transform: uppercase; line-height: 1.05;">Spracujeme<br>a vystavíme</div>
+          </div>
+          <p style="margin: 18px 26px 0 40px; font-size: 14.5px; line-height: 1.6; color: #5a6880;">Colné vyhlásenia, hlásenia INTRASTAT a sprievodné doklady v najkratšom čase.</p>
+        </div>
+        <div style="position: relative;">
+          <div style="clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); background: #21467a; padding: 22px 40px 22px 40px; display: flex; align-items: center; gap: 14px;">
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; color: {{ accent }}; line-height: 1;">3</div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 21px; color: #ffffff; text-transform: uppercase; line-height: 1.05;">Zastúpime<br>vás na úrade</div>
+          </div>
+          <p style="margin: 18px 26px 0 40px; font-size: 14.5px; line-height: 1.6; color: #5a6880;">Ako priamy zástupca, vrátane úhrady a záruk za colný dlh.</p>
+        </div>
+        <div style="position: relative;">
+          <div style="clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); background: #0f2240; padding: 22px 40px 22px 40px; display: flex; align-items: center; gap: 14px;">
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; color: {{ accent }}; line-height: 1;">4</div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 21px; color: #ffffff; text-transform: uppercase; line-height: 1.05;">Tovar je<br>prepustený</div>
+          </div>
+          <p style="margin: 18px 26px 0 40px; font-size: 14.5px; line-height: 1.6; color: #5a6880;">Legislatívu a lehoty ďalej strážime za vás — upozorníme vás včas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTTO + WHY -->
+  <div style="background: #eef3fa; padding: 100px 0 96px; position: relative; overflow: hidden;">
+    <div style="position: absolute; right: -120px; top: -40px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 340px; line-height: 1; color: transparent; -webkit-text-stroke: 1px #d3deee; text-transform: uppercase; pointer-events: none;">A</div>
+    <div style="position: relative; max-width: 1220px; margin: 0 auto; padding: 0 32px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <div style="width: 26px; height: 7px; background: repeating-linear-gradient(135deg, {{ accent }} 0 5px, transparent 5px 10px);"></div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #21467a;">Prečo A-SERVIS</div>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; margin-bottom: 20px;">
+        <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 76px; font-weight: 700; color: #16305a; line-height: 1; text-transform: uppercase;">Náš zákazník,</h2>
+        <div style="display: inline-block; background: #21467a; transform: skewX(-14deg); padding: 2px 20px 8px; border-radius: 4px;">
+          <div style="transform: skewX(14deg); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 76px; line-height: 1; color: #ffffff; text-transform: uppercase;">náš pán.</div>
+        </div>
+      </div>
+      <p style="margin: 0 0 56px; max-width: 560px; font-size: 16.5px; line-height: 1.65; color: #5a6880; text-wrap: pretty;">Heslo, ktorým sa riadime od začiatku. Každému klientovi sa venujeme individuálne — od cenovej ponuky vzájomnou dohodou po dennú komunikáciu s colnými úradmi.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+        <div style="background: #ffffff; border-radius: 6px; padding: 26px 28px; display: flex; gap: 18px; align-items: flex-start; box-shadow: 0 2px 10px rgba(22,48,90,0.05);">
+          <div style="width: 8px; align-self: stretch; background: repeating-linear-gradient(135deg, #21467a 0 6px, transparent 6px 12px); flex-shrink: 0; border-radius: 2px;"></div>
+          <div>
+            <div style="font-weight: 700; font-size: 16.5px; color: #16305a; margin-bottom: 6px;">Prax priamo z colníctva</div>
+            <div style="font-size: 14.5px; line-height: 1.6; color: #5a6880;">Pracovníci s niekoľkoročnou praxou v colníctve, ktorí sa v problematike výborne orientujú.</div>
+          </div>
+        </div>
+        <div style="background: #ffffff; border-radius: 6px; padding: 26px 28px; display: flex; gap: 18px; align-items: flex-start; box-shadow: 0 2px 10px rgba(22,48,90,0.05);">
+          <div style="width: 8px; align-self: stretch; background: repeating-linear-gradient(135deg, #21467a 0 6px, transparent 6px 12px); flex-shrink: 0; border-radius: 2px;"></div>
+          <div>
+            <div style="font-weight: 700; font-size: 16.5px; color: #16305a; margin-bottom: 6px;">Najrýchlejšie spracovanie</div>
+            <div style="font-size: 14.5px; line-height: 1.6; color: #5a6880;">Doklady k prejednaniu tovaru na colnom úrade spracujeme v najkratšom možnom čase.</div>
+          </div>
+        </div>
+        <div style="background: #ffffff; border-radius: 6px; padding: 26px 28px; display: flex; gap: 18px; align-items: flex-start; box-shadow: 0 2px 10px rgba(22,48,90,0.05);">
+          <div style="width: 8px; align-self: stretch; background: repeating-linear-gradient(135deg, #21467a 0 6px, transparent 6px 12px); flex-shrink: 0; border-radius: 2px;"></div>
+          <div>
+            <div style="font-weight: 700; font-size: 16.5px; color: #16305a; margin-bottom: 6px;">Aj poštové zásielky</div>
+            <div style="font-size: 14.5px; line-height: 1.6; color: #5a6880;">Balíky podliehajúce colnej kontrole odbavíme tak, aby k vám dorazili čo najskôr.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div style="background: #ffffff; padding: 100px 0;">
+    <div style="max-width: 1220px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <div style="width: 26px; height: 7px; background: repeating-linear-gradient(135deg, {{ accent }} 0 5px, transparent 5px 10px);"></div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #21467a;">Kontakt</div>
+        </div>
+        <h2 style="margin: 0 0 20px; font-family: 'Barlow Condensed', sans-serif; font-size: 54px; font-weight: 700; color: #16305a; line-height: 1; text-transform: uppercase;">Sme na príjme<br>24 hodín denne.</h2>
+        <p style="margin: 0 0 34px; font-size: 16px; line-height: 1.65; color: #5a6880; max-width: 420px; text-wrap: pretty;">Zavolajte, napíšte, alebo nám rovno zašlite doklady a údaje potrebné na zastúpenie. Ozveme sa obratom s ďalším postupom.</p>
+        <div style="display: flex; gap: 16px;">
+          <a href="kontakt.html" style="display: inline-block; background: #21467a; transform: skewX(-14deg); padding: 16px 30px; border-radius: 4px;" style-hover="background: #16305a;">
+            <span style="display: inline-block; transform: skewX(14deg); color: #ffffff; font-weight: 700; font-size: 15.5px;">Aké doklady potrebujete?</span>
+          </a>
+          <a href="mailto:aservis@aservis.sk" style="display: inline-block; border: 1px solid #c3d0e4; transform: skewX(-14deg); padding: 15px 26px; border-radius: 4px;" style-hover="border: 1px solid #21467a;">
+            <span style="display: inline-block; transform: skewX(14deg); color: #21467a; font-family: 'IBM Plex Mono', monospace; font-size: 14.5px; font-weight: 500;">aservis@aservis.sk</span>
+          </a>
+        </div>
+      </div>
+      <div style="background: #eef3fa; border-radius: 6px; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%); padding: 14px 38px; align-self: start; position: relative;">
+        <div style="position: absolute; right: 0; top: 0; width: 34px; height: 34px; background: {{ accent }};"></div>
+        <div style="display: flex; gap: 22px; padding: 22px 0; border-bottom: 1px dashed #c3d0e4; align-items: baseline;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7d8ba3; width: 92px; flex-shrink: 0;">Firma</div>
+          <div style="font-size: 16.5px; color: #16305a; font-weight: 700;">Adrian Križan — A-SERVIS</div>
+        </div>
+        <div style="display: flex; gap: 22px; padding: 22px 0; border-bottom: 1px dashed #c3d0e4; align-items: baseline;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7d8ba3; width: 92px; flex-shrink: 0;">Adresa</div>
+          <div style="font-size: 16px; color: #3d4a61;">Sedmokrásková 2, 821 01 Bratislava</div>
+        </div>
+        <div style="display: flex; gap: 22px; padding: 22px 0; border-bottom: 1px dashed #c3d0e4; align-items: baseline;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7d8ba3; width: 92px; flex-shrink: 0;">Mobil</div>
+          <a href="tel:+421903731433" style="font-size: 16.5px; font-weight: 700;">+421 903 731 433</a>
+        </div>
+        <div style="display: flex; gap: 22px; padding: 22px 0; border-bottom: 1px dashed #c3d0e4; align-items: baseline;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7d8ba3; width: 92px; flex-shrink: 0;">Tel. / Fax</div>
+          <a href="tel:+421243191483" style="font-size: 16px;">+421 2 4319 1483</a>
+        </div>
+        <div style="display: flex; gap: 22px; padding: 22px 0; align-items: baseline;">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #7d8ba3; width: 92px; flex-shrink: 0;">E-mail</div>
+          <a href="mailto:aservis@aservis.sk" style="font-size: 16.5px; font-weight: 700;">aservis@aservis.sk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="background: #0f2240; color: #8fa5c8; position: relative;">
+    <div style="height: 8px; background: repeating-linear-gradient(135deg, {{ accent }} 0 14px, #21467a 14px 28px);"></div>
+    <div style="max-width: 1220px; margin: 0 auto; padding: 60px 32px 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px;">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 46px; height: 36px; background: #21467a; border-radius: 6px; transform: skewX(-14deg); display: flex; align-items: center; justify-content: center;">
+            <div style="transform: skewX(14deg); color: #ffffff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; font-style: italic;">A</div>
+          </div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; color: #ffffff; letter-spacing: 0.14em;">SERVIS</div>
+        </div>
+        <div style="font-size: 14px; line-height: 1.6; max-width: 300px;">Colné deklarácie, hlásenia INTRASTAT-SK a zastupovanie v colnom konaní. Bratislava.</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #566d94; margin-bottom: 4px;">Služby</div>
+        <a href="colna-deklaracia.html" style="color: #c2cfe6; font-size: 14px;" style-hover="color: #ffffff;">Colná deklarácia</a>
+        <a href="intrastat.html" style="color: #c2cfe6; font-size: 14px;" style-hover="color: #ffffff;">INTRASTAT-SK</a>
+        <a href="zastupovanie.html" style="color: #c2cfe6; font-size: 14px;" style-hover="color: #ffffff;">Zastupovanie</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #566d94; margin-bottom: 4px;">Firma</div>
+        <a href="index.html" style="color: #c2cfe6; font-size: 14px;" style-hover="color: #ffffff;">Domov</a>
+        <a href="kontakt.html" style="color: #c2cfe6; font-size: 14px;" style-hover="color: #ffffff;">Kontakt</a>
+        <a href="kontakt.html" style="color: #c2cfe6; font-size: 14px;" style-hover="color: #ffffff;">Potrebné doklady</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #566d94; margin-bottom: 4px;">Kontakt</div>
+        <a href="tel:+421903731433" style="color: #c2cfe6; font-size: 14px;" style-hover="color: #ffffff;">+421 903 731 433</a>
+        <a href="mailto:aservis@aservis.sk" style="color: #c2cfe6; font-size: 14px;" style-hover="color: #ffffff;">aservis@aservis.sk</a>
+        <div style="font-size: 14px; color: #c2cfe6;">Sedmokrásková 2, Bratislava</div>
+      </div>
+    </div>
+    <div style="max-width: 1220px; margin: 44px auto 0; padding: 18px 32px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #566d94;">
+      <div>© 2026 A-SERVIS, Adrian Križan</div>
+      <div>JCD · CMR · TIR · ATA · EUR 1 · T1/T2 · INTRASTAT-SK</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accent&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#f0a72b&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#f0a72b&quot;, &quot;#e0562e&quot;, &quot;#35b7a0&quot;, &quot;#7ea4dc&quot;], &quot;section&quot;: &quot;Vzhľad&quot;},
+  &quot;topbar&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Vzhľad&quot;},
+  &quot;heroPhoto&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Vzhľad&quot;}
+}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? "#f0a72b",
+      topbar: this.props.topbar ?? true,
+      heroPhoto: this.props.heroPhoto ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>
