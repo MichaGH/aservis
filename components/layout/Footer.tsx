@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="relative bg-navy-950 text-[#8fa5c8]">
-      <div className="h-2 bg-[repeating-linear-gradient(135deg,var(--color-accent)_0_14px,var(--color-navy-700)_14px_28px)]" />
+      <div className="h-1 bg-accent" />
 
       <div className="mx-auto grid max-w-[1220px] grid-cols-1 gap-12 px-8 pt-[60px] sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         {/* Brand */}

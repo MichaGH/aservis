@@ -1,5 +1,37 @@
-import { features } from "@/data/features";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { features, type FeatureIcon } from "@/data/features";
+
+function FeatureGlyph({ icon }: { icon: FeatureIcon }) {
+  const common = {
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  switch (icon) {
+    case "shield":
+      return (
+        <svg viewBox="0 0 24 24" className="h-8 w-8" {...common}>
+          <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      );
+    case "bolt":
+      return (
+        <svg viewBox="0 0 24 24" className="h-8 w-8" {...common}>
+          <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+        </svg>
+      );
+    case "package":
+      return (
+        <svg viewBox="0 0 24 24" className="h-8 w-8" {...common}>
+          <path d="M21 8l-9-5-9 5 9 5 9-5z" />
+          <path d="M3 8v8l9 5 9-5V8" />
+          <path d="M12 13v8" />
+        </svg>
+      );
+  }
+}
 
 export function WhySection() {
   return (
@@ -10,8 +42,6 @@ export function WhySection() {
       </div>
 
       <div className="relative mx-auto max-w-[1220px] px-8">
-        <Eyebrow label="Prečo A-SERVIS" className="mb-4" />
-
         <div className="mb-5 flex flex-wrap items-baseline gap-[22px]">
           <h2 className="font-condensed text-[76px] font-bold uppercase leading-none text-navy-900">
             Náš zákazník,
@@ -29,21 +59,21 @@ export function WhySection() {
           s colnými úradmi.
         </p>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="flex items-start gap-[18px] rounded-md bg-white px-7 py-[26px] shadow-[0_2px_10px_rgba(22,48,90,0.05)]"
+              className="flex flex-col items-center rounded-md bg-navy-900 px-7 pt-10 pb-9 text-center transition-colors hover:bg-navy-700"
             >
-              <span className="w-2 shrink-0 self-stretch rounded-[2px] bg-[repeating-linear-gradient(135deg,var(--color-navy-700)_0_6px,transparent_6px_12px)]" />
-              <div>
-                <div className="mb-[6px] text-base font-bold text-navy-900">
-                  {feature.title}
-                </div>
-                <div className="text-sm leading-[1.6] text-mute">
-                  {feature.description}
-                </div>
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/[0.08] text-accent">
+                <FeatureGlyph icon={feature.icon} />
               </div>
+              <h3 className="mb-3 font-condensed text-2xl font-bold uppercase leading-[1.1] tracking-[0.01em] text-white">
+                {feature.title}
+              </h3>
+              <p className="text-[15px] leading-[1.6] text-[#b6c5df]">
+                {feature.description}
+              </p>
             </div>
           ))}
         </div>

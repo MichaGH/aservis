@@ -76,19 +76,13 @@ export function ServicesSection() {
   return (
     <section className="bg-white pt-[100px] pb-[90px]">
       <div className="mx-auto max-w-[1220px] px-8">
-        <div className="mb-[54px] flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
-          <div>
-            <Eyebrow label="Naše služby" className="mb-4" />
-            <h2 className="font-condensed text-[54px] font-bold uppercase leading-none tracking-[0.005em] text-navy-900">
-              Od prvého dokladu
-              <br />
-              po prepustenie tovaru
-            </h2>
-          </div>
-          <p className="max-w-[360px] text-base leading-[1.6] text-mute text-pretty md:mb-[6px]">
-            Tri oblasti, v ktorých preberáme celú administratívu aj komunikáciu s
-            colnými úradmi.
-          </p>
+        <div className="mb-[54px] flex flex-col items-center text-center">
+          <Eyebrow label="Naše služby" className="mb-4 justify-center" />
+          <h2 className="font-condensed text-[54px] font-bold uppercase leading-none tracking-[0.005em] text-navy-900">
+            Od prvého dokladu
+            <br />
+            po prepustenie tovaru
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-[22px] md:grid-cols-3">

@@ -1,28 +1,18 @@
 import Image from "next/image";
 import { COMPANY, HERO_IMAGE } from "@/constants";
 import { heroStats } from "@/data/heroStats";
-import { AccentStripe } from "@/components/ui/Eyebrow";
 import { SkewButton } from "@/components/ui/SkewButton";
 
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-navy-950">
-      {/* Diagonal line texture */}
-      <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.025)_0_2px,transparent_2px_90px)]" />
+      {/* Soft ambient glow — replaces the old diagonal line pattern */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_-10%,rgba(33,70,122,0.55)_0%,transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_100%_0%,rgba(228,173,63,0.12)_0%,transparent_60%)]" />
 
-      <div className="relative mx-auto grid max-w-[1220px] grid-cols-1 gap-10 px-8 pt-[88px] lg:grid-cols-[1.02fr_0.98fr]">
+      <div className="relative mx-auto grid max-w-[1220px] grid-cols-1 gap-10 px-8 pt-[104px] lg:grid-cols-[1.02fr_0.98fr]">
         {/* Left column */}
         <div className="pb-16 lg:pb-[100px]">
-          {/* Badge */}
-          <div className="mb-[34px] inline-flex -skew-x-[14deg] items-center gap-3 rounded-[4px] border border-white/[0.14] bg-white/[0.06] px-4 py-2">
-            <div className="flex skew-x-[14deg] items-center gap-3">
-              <AccentStripe />
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#b9c9e4]">
-                Colný úrad? Vybavíme za vás
-              </span>
-            </div>
-          </div>
-
           <h1 className="mb-[10px] font-condensed text-[52px] font-bold uppercase leading-[0.95] tracking-[0.005em] text-white sm:text-[70px] lg:text-[88px]">
             Váš tovar cez hranice
           </h1>
@@ -61,8 +51,9 @@ export function HeroSection() {
 
         {/* Right column — image */}
         <div className="relative min-h-[420px] self-stretch lg:min-h-[560px]">
-          {/* Accent stripe shadow behind the photo */}
-          <div className="absolute bottom-[-1px] left-[6%] right-[-22%] top-[60px] translate-x-[-24px] translate-y-[24px] bg-[repeating-linear-gradient(135deg,var(--color-accent)_0_10px,transparent_10px_20px)] opacity-55 [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]" />
+          {/* Accent frame — lifted up-left behind the photo so it hugs only the
+              top & left edges and stops above the stats bar (never overlaps it) */}
+          <div className="absolute bottom-[13px] left-[6%] right-[-22%] top-[46px] -translate-x-[14px] bg-accent [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]" />
 
           {/* Photo */}
           <div className="absolute bottom-[-1px] left-[6%] right-[-22%] top-[60px] overflow-hidden bg-navy-900 [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">

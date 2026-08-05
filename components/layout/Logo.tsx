@@ -1,18 +1,63 @@
 import Link from "next/link";
 
+/** A-SERVIS badge mark: blue rounded badge, white ring, "A" and forward arrow. */
+function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 96"
+      className={className}
+      role="img"
+      aria-label="A-SERVIS"
+    >
+      <rect x="1" y="1" width="118" height="94" rx="16" fill="#2b5b9a" />
+      <circle
+        cx="52"
+        cy="50"
+        r="30"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="4.5"
+      />
+      <text
+        x="52"
+        y="67"
+        textAnchor="middle"
+        fontFamily="var(--font-condensed), sans-serif"
+        fontWeight="700"
+        fontStyle="italic"
+        fontSize="46"
+        fill="#ffffff"
+      >
+        A
+      </text>
+      <path
+        d="M38 66 L78 28"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M63 28 H78 V43"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /**
- * A-SERVIS logo mark. The "navbar" variant is the full lockup (badge + wordmark
- * + subtitle + accent arrow); the "footer" variant is the compact white lockup.
+ * A-SERVIS logo lockup. "navbar" = badge + navy wordmark + subtitle;
+ * "footer" = compact badge + white wordmark.
  */
 export function Logo({ variant = "navbar" }: { variant?: "navbar" | "footer" }) {
   if (variant === "footer") {
     return (
       <div className="flex items-center gap-3">
-        <div className="flex h-9 w-[46px] -skew-x-[14deg] items-center justify-center rounded-[6px] bg-navy-700">
-          <span className="skew-x-[14deg] font-condensed text-[22px] font-bold italic text-white">
-            A
-          </span>
-        </div>
+        <LogoMark className="h-9 w-[45px]" />
         <span className="font-condensed text-[22px] font-bold tracking-[0.14em] text-white">
           SERVIS
         </span>
@@ -22,12 +67,7 @@ export function Logo({ variant = "navbar" }: { variant?: "navbar" | "footer" }) 
 
   return (
     <Link href="/" className="flex items-center gap-[14px]">
-      <div className="relative flex h-[42px] w-[54px] -skew-x-[14deg] items-center justify-center rounded-lg bg-navy-700">
-        <span className="skew-x-[14deg] font-condensed text-[27px] font-bold italic text-white">
-          A
-        </span>
-        <span className="absolute -right-[12px] bottom-[9px] h-0 w-0 border-y-[7px] border-l-[12px] border-y-transparent border-l-accent" />
-      </div>
+      <LogoMark className="h-[46px] w-[58px]" />
       <div className="flex flex-col">
         <span className="font-condensed text-[26px] font-bold leading-none tracking-[0.14em] text-navy-900">
           SERVIS

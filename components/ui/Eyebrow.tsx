@@ -1,8 +1,8 @@
-/** Small accent-striped bar used across sections as a decorative element. */
+/** Small solid accent bar used across sections as a decorative element. */
 export function AccentStripe({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`block h-[7px] w-[26px] shrink-0 bg-[repeating-linear-gradient(135deg,var(--color-accent)_0_5px,transparent_5px_10px)] ${className}`}
+      className={`block h-[4px] w-[28px] shrink-0 rounded-full bg-accent ${className}`}
     />
   );
 }

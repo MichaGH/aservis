@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { INTRASTAT_BG_IMAGE } from "@/constants";
 import { intrastatTakeover } from "@/data/intrastat";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SkewButton } from "@/components/ui/SkewButton";
 
 export function IntrastatSection() {
@@ -20,11 +19,6 @@ export function IntrastatSection() {
       <div className="relative mx-auto grid max-w-[1220px] grid-cols-1 items-center gap-20 px-8 lg:grid-cols-2">
         {/* Text */}
         <div>
-          <Eyebrow
-            label="INTRASTAT-SK"
-            labelClassName="text-[#8fa5c8]"
-            className="mb-[18px]"
-          />
           <h2 className="mb-[22px] font-condensed text-[52px] font-bold uppercase leading-[1.02] text-white text-pretty">
             Vznikla vám spravodajská povinnosť?
           </h2>
@@ -49,8 +43,11 @@ export function IntrastatSection() {
 
         {/* Takeover card */}
         <div className="rounded-md border border-white/[0.16] bg-white/[0.06] px-9 pt-[34px] pb-[28px] backdrop-blur-[6px] [clip-path:polygon(0_0,calc(100%_-_34px)_0,100%_34px,100%_100%,0_100%)]">
-          <div className="mb-[22px] border-b border-dashed border-white/[0.22] pb-4 font-mono text-xs uppercase tracking-[0.14em] text-[#8fa5c8]">
-            Prevezmeme za vás
+          <div className="mb-[22px] flex items-center gap-3 border-b border-dashed border-white/[0.22] pb-4">
+            <span className="block h-[4px] w-[28px] shrink-0 rounded-full bg-accent" />
+            <span className="font-condensed text-2xl font-bold uppercase tracking-[0.02em] text-accent">
+              Prevezmeme za vás
+            </span>
           </div>
           <div className="flex flex-col gap-[13px]">
             {intrastatTakeover.map((item, i) => (

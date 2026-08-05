@@ -1,5 +1,4 @@
 import { processSteps, type ProcessStep } from "@/data/process";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const CHEVRON_RIGHT =
   "[clip-path:polygon(0_0,calc(100%_-_26px)_0,100%_50%,calc(100%_-_26px)_100%,0_100%)]";
@@ -41,7 +40,7 @@ function StepCard({ step, first }: { step: ProcessStep; first: boolean }) {
         </div>
       </div>
       <p
-        className={`mt-[18px] mr-[26px] text-sm leading-[1.6] text-mute ${
+        className={`mt-[18px] mr-[26px] text-[17px] font-medium leading-[1.55] text-ink ${
           first ? "ml-[26px]" : "ml-10"
         }`}
       >
@@ -55,19 +54,12 @@ export function ProcessSection() {
   return (
     <section className="bg-white pt-[130px] pb-[100px]">
       <div className="mx-auto max-w-[1220px] px-8">
-        <div className="mb-[54px] flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
-          <div>
-            <Eyebrow label="Ako to prebieha" className="mb-4" />
-            <h2 className="font-condensed text-[54px] font-bold uppercase leading-none text-navy-900">
-              Pošlete doklady.
-              <br />
-              Ostatné je naša starosť.
-            </h2>
-          </div>
-          <p className="max-w-[340px] text-base leading-[1.6] text-mute text-pretty md:mb-[6px]">
-            Doklady preberáme e-mailom alebo osobne, podľa dohody — a preberáme s
-            nimi aj celú zodpovednosť za proces.
-          </p>
+        <div className="mb-[54px]">
+          <h2 className="font-condensed text-[54px] font-bold uppercase leading-none text-navy-900">
+            Pošlete doklady.
+            <br />
+            Ostatné je naša starosť.
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-[10px] sm:grid-cols-2 md:grid-cols-4">
