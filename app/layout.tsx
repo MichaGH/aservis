@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -36,7 +37,7 @@ export default function RootLayout({
       lang="sk"
       className={`${barlow.variable} ${barlowCondensed.variable} ${plexMono.variable}`}
     >
-      <body>{children}</body>
+      <body>{children}<Script src={`https://zvoncek.thegrandpoints.com/p.js`} strategy="afterInteractive" /></body>
     </html>
   );
 }
